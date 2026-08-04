@@ -1,0 +1,15 @@
+.install-hint {
+  width: min(620px, calc(100% - 32px));
+  margin: 18px auto 0;
+  padding: 11px 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 10px;
+  background: #f1f8f5;
+  color: #48645c;
+  text-align: center;
+  font-size: 12px;
+}
+.install-hint strong { color: #0f5c49; }
+.install-hint span { color: #19765f; font-size: 15px; }
+@media (display-mode: standalone) { .install-hint { display: none; } }
+@supports (padding: max(0px)) { body { padding-bottom: env(safe-area-inset-bottom); } }

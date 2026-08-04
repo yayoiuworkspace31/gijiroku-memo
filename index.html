@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PTA会議メモを匿名化して議事録に整えるローカルツール">
+  <meta name="theme-color" content="#19765f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PTA Minutes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <title>PTA Minutes｜ローカル議事録作成ツール</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pwa.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">P</span><span>PTA Minutes</span></div>
+    <span class="privacy"><span class="lock">●</span> 入力内容はこのPC内だけで処理されます</span>
+  </header>
+
+  <main>
+    <aside class="install-hint" aria-label="iPhoneへの追加方法">
+      <strong>iPhoneでアプリとして使う：</strong> Safariの共有ボタン <span>□↑</span> から「ホーム画面に追加」を選択
+    </aside>
+    <section class="hero">
+      <p class="eyebrow">PTA会議を、もっとスムーズに</p>
+      <h1>メモから、きれいな議事録へ。</h1>
+      <p class="subtitle">会議メモを貼り付けるだけ。匿名化、要点整理、TODO抽出まで一度に仕上げます。</p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel input-panel">
+        <div class="panel-heading">
+          <div><span class="step">1</span><h2>会議メモ</h2></div>
+          <button id="sampleButton" class="text-button" type="button">サンプルを入力</button>
+        </div>
+        <textarea id="memo" aria-label="PTA会議メモ" placeholder="例：&#10;4/18 PTA役員会&#10;出席：山田さん、佐藤さん&#10;・運動会の受付は各学年2名…"></textarea>
+        <div class="input-footer"><span id="characterCount">0 文字</span><span>個人名は自動で匿名化</span></div>
+        <button id="createButton" class="primary" type="button" disabled>議事録を作成 <span>→</span></button>
+      </section>
+
+      <section id="resultPanel" class="panel result-panel">
+        <div class="panel-heading">
+          <div><span class="step">2</span><h2>完成した議事録</h2></div>
+          <button id="copyButton" class="copy-button hidden" type="button">議事録をコピー</button>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="paper-icon"><span></span><span></span><span></span></div>
+          <h3>ここに議事録が表示されます</h3>
+          <p>左側にメモを入力し、「議事録を作成」を押してください。</p>
+        </div>
+        <div id="resultContent" class="result-content hidden">
+          <div class="status-row"><span id="status" class="status"></span><span>自動生成結果は必要に応じて調整してください</span></div>
+          <pre id="minutes"></pre>
+        </div>
+      </section>
+    </section>
+
+    <section class="features">
+      <article><span class="feature-icon">A</span><div><h3>個人名を自動で匿名化</h3><p>同じ人物は常に同じダミー名（A様、B様…）へ置き換えます。</p></div></article>
+      <article><span class="feature-icon check">✓</span><div><h3>重要項目を自動抽出</h3><p>決定事項・TODO・次回議題を読み取り、見やすく一覧化します。</p></div></article>
+      <article><span class="feature-icon copy">▣</span><div><h3>ワンクリックでコピー</h3><p>完成した議事録をコピーし、メールや文書に貼り付けられます。</p></div></article>
+    </section>
+  </main>
+
+  <footer>PTA Minutes <span>・</span> インストール不要のローカル版</footer>
+  <script src="app.js"></script>
+</body>
+</html>
